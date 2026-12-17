@@ -547,7 +547,7 @@ Apple HIG **44×44 pt** / Material Design 3 **7–10 mm** / WCAG 2.2 AA **24×24
 - Reduced Transparency / Increased Contrast / Reduced Motion **自动生效**，不得绕过。
 - **透明度由系统设置决定**：iOS 27 起 Settings › Appearance › Liquid Glass 为**连续滑块**（`ultra clear ↔ fully tinted`，默认取中点），并与 Reduce Transparency / Increase Contrast 叠加生效。应用**不得写死透明度**，也不得自绘近似以覆盖系统结果（滑块设置项依据 Apple iOS 27 发布说明与 2026-06/09 报道，属媒体级证据；HIG Materials v27 正文 2026-10-05 仅确认瞬态例外、未列滑块，2026-11-04 核）。
 - 增量指引（2026 HIG）：Menus 图标仅辅助文字；Sidebars 用 tint 图标 + adaptable 样式；App icons 按 Liquid Glass 分层设计（可用 Icon Composer 单设计出 iPhone/iPad/Mac/Apple Watch；随 Xcode 提供，亦可从 Apple Developer 网站获取，2026-10 正文核读）。
-- App icons 外观：default / dark / clear / tinted 四种均保留**同一核心特征**（替代图标也要各自有变体）；高光 / 层间投影 / 模糊由系统施加，**不需要手绘**（刻意加须用 Icon Composer 实测）；前景层用矢量（SVG/PDF）且**不预置遮罩**（形状交系统 mask），主体居中防裁切；不使用 Apple 硬件复制品。
+- App icons 外观：default / dark / clear / tinted 四种均保留**同一核心特征**（替代图标也要各自有变体）；高光 / 层间投影 / 模糊由系统施加，**不需要手绘**（刻意加须用 Icon Composer 实测）；前景层**优先矢量**（SVG/PDF；网格渐变 / 栅格内容可用 PNG，2026-12-17 核读 HIG App icons 格式选项）且**不预置遮罩**（形状交系统 mask），主体居中防裁切；不使用 Apple 硬件复制品。
 - 搜索走系统 search 能力（Search tab / `.searchable`），**不自绘搜索框**；入口三选（tab 栏 / 工具栏 / 内联字段），底部有空间时优先底部，**底部内容为主或无底部工具栏时置顶**；tab 两风格：`standard` 先给建议与分类（供发现）、`button` 直接聚焦出键盘（求快）。
 - SF Symbols 必须显式选渲染模式（monochrome / hierarchical / palette / multicolor，可选 gradient），同界面只用 1 种；variable color 只表达状态或强度，状态变化仍走填充度 + 双通道。
 - 触觉只用于结果确认 / 警告 / 选择三类，不与装饰动画绑定；用系统 API（`SensoryFeedback` / `HapticFeedback`），不自造震动参数。
@@ -555,6 +555,7 @@ Apple HIG **44×44 pt** / Material Design 3 **7–10 mm** / WCAG 2.2 AA **24×24
 - Siri 回话须**可独立朗读**（不依赖屏幕元素补齐信息）、不重复 App 名、错误说具体原因；不冒充 Siri、不使用「Hey Siri」等保留短语。
 
 - **全屏背景要延伸到系统栏之下**：满屏背景图铺到 sidebar / toolbar / tab bar 之下（不留色块裙边）。若侧栏 / 检查器会压住图像关键部分，用系统 **background extension effect**（SwiftUI `View.backgroundExtensionEffect()` / UIKit `UIBackgroundExtensionView`）——由系统翻转 + 模糊镜像到相邻组件下方；**不自绘镜像 / 模糊 / 渐变遮罩**。本条「满屏背景」场景与 Scroll edge effect 的「滚动内容位于浮动控件之后」不同，二者不可互换（后者的手绘禁令与本条同源）。（HIG Layout 正文，2026-10-26 直读）
+- **macOS 触控输入（观察项，不进硬规则）**：2026-10-28 HIG 新增 macOS 触控输入指引（Designing for macOS / Gestures / Pointing devices）——Mac 触屏上需更大触控目标，同时保持键盘与指针设备尺寸密度（2026-12-17 核读 HIG 增量）；本仓现行消费范围为 iOS / Android / Flutter，先记录不入判据。
 
 #### iPhone Duo（折叠 iPhone；HIG「Designing for iPhone Duo」页 2026-09-09 上线，本仓核读 2026-10-26）
 
@@ -578,14 +579,14 @@ Apple HIG **44×44 pt** / Material Design 3 **7–10 mm** / WCAG 2.2 AA **24×24
 - 大按钮 + 次要色强调（研究：关键元素识别快 4 倍，老年用户追平年轻用户）。
 - 可变字体轴可做动态字重/字宽。
 - Expressive layout system：新 layout scaffold + **8dp 基准 spacing token**（可编程适配设备/密度，与 §间距 4/8 基准兼容不冲突）。
-- Android 转向 Compose-first：Material Views 1.14 为**最后一个 stable 发布**（官方 "all in on Compose"），此后仅维护；Material Compose 1.5.0 预计 2026 H2 发布并转 stable（截至 2026-11-04 核读，官方发布页最新版本日期 2026-10-21：stable 1.4.0 / beta 1.5.0-beta02），转 stable 后 Expressive 实验 API 才可作默认位，此前仍以 stable API 为准。
+- Android 转向 Compose-first：Material Views 1.14 为**最后一个 stable 发布**（官方 "all in on Compose"），此后仅维护；Material Compose **1.5.0 已于 2026-11-18 转 stable**（2026-12-17 核读：稳定版 1.5.0 / alpha 1.6.0-alpha03），Expressive theming 毕业、多数 Expressive 组件（TopAppBar 家族、ButtonGroup、SplitButton、ToggleButtons、expressive 按钮 / menu / FAB、list item、motion scheme 等）已转 stable 可作默认位；仍标 experimental 的（`LoadingIndicator` / `ContainedLoadingIndicator` / `FloatingToolbar` / `HorizontalFloatingToolbar` / `AppBarWithSearch` / 独立静态 `Sheet`）仍不得作默认位；新增 `material3-ripple` 工件 + inset focus rings（2026-12-17 核读 androidx releases）。
 - Type scale 支持按语言文字高度类别自适应行高（与 App「字号跟随系统」方向一致）。
 - 列表两形态：standard / segmented；segmented 由容器自动管理 adaptive corner shapes 与选中态配色（点击 / 切换 / 选中即时变换容器），**不需手绘选中背景**。
 - Search 可与 App bar 一体：navigation / action 槽位在搜索容器之外；`contained` 展开后仍保留折叠形态（持久容器），`expanded dock search bar` 可平滑过渡。
 - Menu 分组用 `MenuDefaults.GroupShape`（自动圆角容器）+ gaps 呼吸间距，**不手绘分组背景**。
-- 自适应导航（Nav3）：按 backstack + 屏幕尺寸自动单栏 / 双栏（list-detail），并自带 Predictive Back 预览；采用 Nav3 + Material adaptive 时**不手写尺寸分支与返回动画**。成熟度：Nav3 自 `1.2.0`（2026-09-23）起 **stable**，最新 stable `1.2.1`（2026-11-04），可直接作默认导航实现；`1.3.x` 仍在 alpha（2026-11-06 核 androidx releases）。
+- 自适应导航（Nav3）：按 backstack + 屏幕尺寸自动单栏 / 双栏（list-detail），并自带 Predictive Back 预览；采用 Nav3 + Material adaptive 时**不手写尺寸分支与返回动画**。成熟度：Nav3 自 `1.2.0`（2026-09-23）起 **stable**，最新 stable `1.2.2`（2026-12-16），可直接作默认导航实现；`1.3.x` 仍在 alpha（1.3.0-alpha07，2026-12-16 核 androidx releases）。Material3 Adaptive 最新 stable `1.3.0`（2026-10-07；`1.4.0-alpha03` 在 alpha）。
 - 状态化样式可用 Styles API（Compose `@Experimental`；foundation 1.12+ / BOM 2026.04.01 起）：替代样式参数（padding / 颜色），**不替代 modifiers**；实验期内不得挤掉 stable API 的默认位。
-- Styles 口径以 foundation 1.12 stable 为准；Material 组件原生 style 参数官方仅称「future releases」（与 Material Compose 1.5.0 同期推进，未点名版本；截至 2026-10-26 仍未点名），实验期 API 形状仍在变。
+- Styles 口径以 foundation 1.12 stable 为准；Material 组件原生 style 参数官方仅称「future releases」（与 Material Compose 1.5.0 同期推进，未点名版本；截至 2026-10-26 仍未点名，2026-12-17 复核 1.5.0 release notes 仍未点名），实验期 API 形状仍在变。
 - Predictive Back：Android 16+ 默认开启，返回手势必须有预览；13–15 需 `android:enableOnBackInvokedCallback`，交付注明目标版本。
 - 返回事件拦截走系统回调（Compose `BackHandler` / `OnBackInvokedCallback`），不为埋点或业务逻辑消费返回事件，不自绘返回按钮。
 - Dynamic Color 是可选的系统取色层，**不是品牌色**；关掉动态取色后品牌识别必须仍成立。
@@ -858,6 +859,7 @@ Token：颜色 <4-6 命名> / 字体 <Display+Body(+Utility)> / 布局 <一句�
 ### 变更日志
 | 版本 | 日期 | 变更章节 | 变更理由 | 兼容性 |
 |---|---|---|---|---|
+| 2.11.0 | 2026-12-17 | §平台设计语言硬规则 · M3 / Apple | 2026-12-17 季度复核（依据源：androidx 发布页 / Apple HIG what's-new / MDN Baseline / W3C WCAG 2.2 QR / web.dev vitals）：Material Compose 1.5.0 于 2026-11-18 转 stable（stable 1.5.0 / alpha 1.6.0-alpha03）——Expressive theming 毕业、多数 Expressive 组件 stable，仍实验项（LoadingIndicator / ContainedLoadingIndicator / FloatingToolbar / HorizontalFloatingToolbar / AppBarWithSearch / 独立静态 Sheet）不得作默认位，新增 material3-ripple 工件与 inset focus rings；Nav3 最新 stable 订正为 1.2.2（2026-12-16）、1.3.x 仍 alpha（1.3.0-alpha07），补 Material3 Adaptive 1.3.0（2026-10-07）；Styles 口径补 2026-12-17 复核 1.5.0 release notes 仍未点名组件原生 style 参数；Apple 补 App icon 前景矢量优先（网格渐变 / 栅格可用 PNG）注记，macOS 触控输入仅记观察项；配套 app-design 1.8.1 / frontend-design 2.5.1 | 兼容（平台事实与成熟度口径订正 + 观察项注记，无条款删除 / 无迁移） |
 | 2.10.0 | 2026-11-12 | §AI 指纹（新）、§字体规范 · 排印 treatment（新）、§交互规范 · 首跑与冷启动（新）、§设计原则、§布局与对齐、§快速决策树、§加载分层、§跨端系统自检清单、§输出模板、§两遍工作法、§演进机制 | 对标 `anthropics/skills` › frontend-design 抽取 4 条真增量：chrome 级 AI 指纹（中点串 / 装饰性全大写眉题 / 空格破折号标签 / 假黑 / 小数据 mono / 控件尾缀箭头）、排印 treatment 两禁 + 两须 + 行长、动作全程同名、截图自审下沉消费方自检；同时补 App 侧 3 条缺口（拇指区主操作落点 / 首跑与冷启动 / Peak-End 情绪节奏）。判据一律单出处：大写豁免与衬线 90ch 在排印节、图标变体数回指平台硬规则、错误与空态回指状态机；§交付闸门 11 项与 5 条记录项、§俗套校准表 条目**不变**；配套 frontend-design 2.4.0 / app-design 1.8.0 | 兼容（新增 3 节 + 自检 4 行 + 模板 1 字段；§设计原则 文案条的语气判据迁至 §状态机，未放宽；无删除 / 无迁移） |
 | 2.9.0 | 2026-11-11 | §平台设计语言硬规则 · Apple · iPhone Duo、§自适应布局（尺寸类 → 范式 → 导航表 / iOS 不按宽度换导航） | 补「竖向系统栏」事实：Duo 外屏竖持时状态栏 / 竖排灵动岛 / TabBar / toolbar 同处**一条侧边系统栏**，贴持握侧物理外缘（横持随持握侧换边），内屏竖持无侧栏。Duo 块首条改写 + 新增「侧栏在持握侧不是固定右边」「侧栏内是系统保留区」两条；归因行由 2 处扩到 4 处；订正表内「折叠机横持时…」口径（不止横持）与 medium 行（侧栏由系统给，不是 App 的宽度分支）。数值（栏宽 / 栏内几何）**不进本节**，归 `product-prototype-generation`；配套 app-design 1.7.0 | 兼容（新增条款 + 表述订正，无删除 / 无迁移） |
 | 2.8.0 | 2026-11-10 | §自适应布局、§形态与共存、§兼容基线、§演进机制 | 补 2026 年平板 / 折叠 / 多窗口事实：新增「尺寸类是两维不是方向」（折叠内屏不响应方向）、「平板不是放大的手机」（iPadOS 26 自由窗口、sidebar↔tab 变形、非破坏式布局变更）、「尺寸类 → 范式 → 导航」表（导航按**平台**定，iOS 全宽 TabBar、iPadOS 18+ 顶部 Tab 条，禁旧式三列）；Android 16/17 强制自适应并入「多窗口不破」；§形态与共存 增「安全区分层不整页内缩」「位移不是重排」「布局切换不得重建元素树」「不 letterbox」「页面不自绘折痕避让」；验证矩阵 +多形态行。数值（rail 宽 / 侧栏避让 / 矮横屏阈）**不进本节**，归 `product-prototype-generation`；配套 app-design 1.6.0 / frontend-design 2.3.1 | 兼容（新增条款与表，无删除；1 处收紧：折叠避让由「按姿态分区」细化到「系统承担避让、页面不自绘」，既有判定可反转） |

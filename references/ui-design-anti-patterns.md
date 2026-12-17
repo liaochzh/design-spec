@@ -110,3 +110,4 @@
 - 锚语义：上面「配套」= 本文件内容**最后一次同步**的哲学层版本；仅兼容且未触及本文件章节时允许滞后，触及须 bump 并同步锚（校验 `design-spec/scripts/check-design-spec.py --only anchors`）
 - 新增案例须：① 指明违反的章节 ② 给出可判定的「判定」栏 ③ 说明根因与修正
 - 季度复核：由 `/design-spec-review` command 触发，与哲学层同步复核
+- 2027-04 候选观察项（非新增案例、不改俗套表条目）：Liquid Glass 后的「触感 / 深度交互回潮」——neumorphism / glassmorphism 混合、立体可交互感；依据 Smashing Magazine 2026-12-11 趋势文 + Apple / Material 官方增量，联网检索受限、非全量普查
