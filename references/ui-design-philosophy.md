@@ -579,12 +579,12 @@ Apple HIG **44×44 pt** / Material Design 3 **7–10 mm** / WCAG 2.2 AA **24×24
 - 大按钮 + 次要色强调（研究：关键元素识别快 4 倍，老年用户追平年轻用户）。
 - 可变字体轴可做动态字重/字宽。
 - Expressive layout system：新 layout scaffold + **8dp 基准 spacing token**（可编程适配设备/密度，与 §间距 4/8 基准兼容不冲突）。
-- Android 转向 Compose-first：Material Views 1.14 为**最后一个 stable 发布**（官方 "all in on Compose"），此后仅维护；Material Compose **1.5.0 已于 2026-11-18 转 stable**（2026-12-17 核读：稳定版 1.5.0 / alpha 1.6.0-alpha03），Expressive theming 毕业、多数 Expressive 组件（TopAppBar 家族、ButtonGroup、SplitButton、ToggleButtons、expressive 按钮 / menu / FAB、list item、motion scheme 等）已转 stable 可作默认位；仍标 experimental 的（`LoadingIndicator` / `ContainedLoadingIndicator` / `FloatingToolbar` / `HorizontalFloatingToolbar` / `AppBarWithSearch` / 独立静态 `Sheet`）仍不得作默认位；新增 `material3-ripple` 工件 + inset focus rings（2026-12-17 核读 androidx releases）。
+- Android 转向 Compose-first：Material Views 1.14 为**最后一个 stable 发布**（官方 "all in on Compose"），此后仅维护；Material Compose **1.5.0 已于 2026-11-18 转 stable**（2026-12-17 核读：稳定版 1.5.0 / alpha 1.6.0-alpha03），Expressive theming 毕业、多数 Expressive 组件（TopAppBar 家族、ButtonGroup、SplitButton、ToggleButtons、expressive 按钮 / menu / FAB、FloatingToolbar 系列、list item、motion scheme 等）已转 stable 可作默认位；仍标 experimental 的（`LoadingIndicator` / `ContainedLoadingIndicator` / `LoadingIndicatorDefaults` / `PullToRefreshDefaults.LoadingIndicator` / `MaterialShapes` + `toShape`/`toPath` / `AppBarWithSearch` / `AppBarWithSearchColors` / `Modifier.carouselParallaxScrollEffect` / 独立静态 `BottomSheet`）仍不得作默认位；新增 `material3-ripple` 工件 + inset focus rings（2026-12-17 核读 androidx releases）。
 - Type scale 支持按语言文字高度类别自适应行高（与 App「字号跟随系统」方向一致）。
 - 列表两形态：standard / segmented；segmented 由容器自动管理 adaptive corner shapes 与选中态配色（点击 / 切换 / 选中即时变换容器），**不需手绘选中背景**。
 - Search 可与 App bar 一体：navigation / action 槽位在搜索容器之外；`contained` 展开后仍保留折叠形态（持久容器），`expanded dock search bar` 可平滑过渡。
 - Menu 分组用 `MenuDefaults.GroupShape`（自动圆角容器）+ gaps 呼吸间距，**不手绘分组背景**。
-- 自适应导航（Nav3）：按 backstack + 屏幕尺寸自动单栏 / 双栏（list-detail），并自带 Predictive Back 预览；采用 Nav3 + Material adaptive 时**不手写尺寸分支与返回动画**。成熟度：Nav3 自 `1.2.0`（2026-09-23）起 **stable**，最新 stable `1.2.2`（2026-12-16），可直接作默认导航实现；`1.3.x` 仍在 alpha（1.3.0-alpha07，2026-12-16 核 androidx releases）。Material3 Adaptive 最新 stable `1.3.0`（2026-10-07；`1.4.0-alpha03` 在 alpha）。
+- 自适应导航（Nav3）：按 backstack + 屏幕尺寸自动单栏 / 双栏（list-detail），并自带 Predictive Back 预览；采用 Nav3 + Material adaptive 时**不手写尺寸分支与返回动画**。成熟度：Nav3 自 `1.2.0`（2026-09-23）起 **stable**，最新 stable `1.2.2`（2026-11-18），可直接作默认导航实现；`1.3.x` 仍在 alpha（1.3.0-alpha07，2026-12-16 核 androidx releases）。Material3 Adaptive 最新 stable `1.3.0`（2026-08-12；`1.4.0-alpha03` 在 alpha）。
 - 状态化样式可用 Styles API（Compose `@Experimental`；foundation 1.12+ / BOM 2026.04.01 起）：替代样式参数（padding / 颜色），**不替代 modifiers**；实验期内不得挤掉 stable API 的默认位。
 - Styles 口径以 foundation 1.12 stable 为准；Material 组件原生 style 参数官方仅称「future releases」（与 Material Compose 1.5.0 同期推进，未点名版本；截至 2026-10-26 仍未点名，2026-12-17 复核 1.5.0 release notes 仍未点名），实验期 API 形状仍在变。
 - Predictive Back：Android 16+ 默认开启，返回手势必须有预览；13–15 需 `android:enableOnBackInvokedCallback`，交付注明目标版本。
@@ -751,6 +751,8 @@ Agent 读取本文件时**先读文末「维护说明」的版本号**：与上�
 | 每半年 | AI 指纹（chrome 级） | 本仓产物回归 + 当年流行风格样本（与俗套表同轮） |
 | 触发式 | 平台层 + 俗套表 | Apple/Google 发布设计语言大版本后 2 周内 |
 
+- 最后复核：2026-12-17（季度）
+
 > 复核以 `/design-spec-review` command 触发：Agent 只读初审（平台更新 + 俗套演变），**输出报告后须人工终审**，不在复核中直接改文件。
 
 ## 加载分层
@@ -859,6 +861,7 @@ Token：颜色 <4-6 命名> / 字体 <Display+Body(+Utility)> / 布局 <一句�
 ### 变更日志
 | 版本 | 日期 | 变更章节 | 变更理由 | 兼容性 |
 |---|---|---|---|---|
+| 2.11.1 | 2026-12-17 | §平台设计语言硬规则 · M3 | 2026-12-17 复核订正（来源 `docs/review/design-spec-review-20261217.md` §3）：M3 experimental 名单移除已 graduate 可作默认位的 FloatingToolbar / HorizontalFloatingToolbar，补齐 MaterialShapes + toShape/toPath、Modifier.carouselParallaxScrollEffect、LoadingIndicatorDefaults、PullToRefreshDefaults.LoadingIndicator、AppBarWithSearchColors，独立静态 Sheet 订正为 BottomSheet；Nav3 最新 stable 1.2.2 日期订正为 2026-11-18、Material3 Adaptive 最新 stable 1.3.0 日期订正为 2026-08-12；配套 app-design 1.8.2 | 兼容（事实订正，无条款变更 / 无迁移） |
 | 2.11.0 | 2026-12-17 | §平台设计语言硬规则 · M3 / Apple | 2026-12-17 季度复核（依据源：androidx 发布页 / Apple HIG what's-new / MDN Baseline / W3C WCAG 2.2 QR / web.dev vitals）：Material Compose 1.5.0 于 2026-11-18 转 stable（stable 1.5.0 / alpha 1.6.0-alpha03）——Expressive theming 毕业、多数 Expressive 组件 stable，仍实验项（LoadingIndicator / ContainedLoadingIndicator / FloatingToolbar / HorizontalFloatingToolbar / AppBarWithSearch / 独立静态 Sheet）不得作默认位，新增 material3-ripple 工件与 inset focus rings；Nav3 最新 stable 订正为 1.2.2（2026-12-16）、1.3.x 仍 alpha（1.3.0-alpha07），补 Material3 Adaptive 1.3.0（2026-10-07）；Styles 口径补 2026-12-17 复核 1.5.0 release notes 仍未点名组件原生 style 参数；Apple 补 App icon 前景矢量优先（网格渐变 / 栅格可用 PNG）注记，macOS 触控输入仅记观察项；配套 app-design 1.8.1 / frontend-design 2.5.1 | 兼容（平台事实与成熟度口径订正 + 观察项注记，无条款删除 / 无迁移） |
 | 2.10.0 | 2026-11-12 | §AI 指纹（新）、§字体规范 · 排印 treatment（新）、§交互规范 · 首跑与冷启动（新）、§设计原则、§布局与对齐、§快速决策树、§加载分层、§跨端系统自检清单、§输出模板、§两遍工作法、§演进机制 | 对标 `anthropics/skills` › frontend-design 抽取 4 条真增量：chrome 级 AI 指纹（中点串 / 装饰性全大写眉题 / 空格破折号标签 / 假黑 / 小数据 mono / 控件尾缀箭头）、排印 treatment 两禁 + 两须 + 行长、动作全程同名、截图自审下沉消费方自检；同时补 App 侧 3 条缺口（拇指区主操作落点 / 首跑与冷启动 / Peak-End 情绪节奏）。判据一律单出处：大写豁免与衬线 90ch 在排印节、图标变体数回指平台硬规则、错误与空态回指状态机；§交付闸门 11 项与 5 条记录项、§俗套校准表 条目**不变**；配套 frontend-design 2.4.0 / app-design 1.8.0 | 兼容（新增 3 节 + 自检 4 行 + 模板 1 字段；§设计原则 文案条的语气判据迁至 §状态机，未放宽；无删除 / 无迁移） |
 | 2.9.0 | 2026-11-11 | §平台设计语言硬规则 · Apple · iPhone Duo、§自适应布局（尺寸类 → 范式 → 导航表 / iOS 不按宽度换导航） | 补「竖向系统栏」事实：Duo 外屏竖持时状态栏 / 竖排灵动岛 / TabBar / toolbar 同处**一条侧边系统栏**，贴持握侧物理外缘（横持随持握侧换边），内屏竖持无侧栏。Duo 块首条改写 + 新增「侧栏在持握侧不是固定右边」「侧栏内是系统保留区」两条；归因行由 2 处扩到 4 处；订正表内「折叠机横持时…」口径（不止横持）与 medium 行（侧栏由系统给，不是 App 的宽度分支）。数值（栏宽 / 栏内几何）**不进本节**，归 `product-prototype-generation`；配套 app-design 1.7.0 | 兼容（新增条款 + 表述订正，无删除 / 无迁移） |

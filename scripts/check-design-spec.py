@@ -40,7 +40,8 @@
 8. `hygiene`  卫生与清单：判据 A 扫描根内不得存在原位备份（`*.bak` / `*.bak-*`，排除 `.backups/`
    等目录）否则 rc=1；判据 B 解析 `opencode.jsonc` › `commands.design-spec-review.template`，
    其中反引号路径须各自 glob 命中，且必须覆盖 `REQUIRED_POINTERS` 全部消费方 + `REQUIRED_STANDARDS`
-   否则 rc=1；模板缺失或 jsonc 解析失败 ⇒ rc=2。
+   否则 rc=1；模板缺失或 jsonc 解析失败 ⇒ rc=2；判据 C 解析哲学层 `- 最后复核：YYYY-MM-DD（季度|半年|触发式）`
+   行：字段缺失 / 日期非法 / 类型非法 ⇒ rc=1；合法但距今超过 92 天 ⇒ 打印 WARN（不改变 rc）。
    天花板：只认 `.bak` 命名族（`.before-*` 属盲区）；不判复核是否真读了文件。
 
 扫描面（白名单，防扫进 node_modules/fixtures）
@@ -68,6 +69,7 @@ import json
 import os
 import re
 import sys
+from datetime import date
 from pathlib import Path
 
 # 本脚本现居 <宿主>/design-spec/scripts/：取脚本**出现路径**（不解析软链）的 3 级父目录 = 宿主配置根
@@ -728,6 +730,45 @@ def coverage_gaps(registered, by_file):
 
 # ---------- 断言 8：卫生与清单 ----------
 
+REVIEW_LINE = re.compile(r"^-\s*最后复核[：:]\s*(.*?)\s*（([^（）]*)）\s*$")
+REVIEW_DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+REVIEW_KINDS = ("季度", "半年", "触发式")
+REVIEW_DUE_DAYS = 92
+
+
+def scan_review_due(lines, today=None):
+    """返回 (issues, warn)：哲学层「最后复核」字段缺失 / 日期非法 / 类型非法 → issues（判红）；
+    合法且距 today 超过 REVIEW_DUE_DAYS 天 → warn（文案，不改变 rc）。"""
+    today = today or date.today()
+    hits = [(i, ln.strip()) for i, ln in enumerate(lines, 1)
+            if re.match(r"^-\s*最后复核[：:]", ln.strip())]
+    if not hits:
+        return ["缺少「- 最后复核：YYYY-MM-DD（季度|半年|触发式）」字段"
+                "（置于 §演进机制 复核周期表附近，须为独立行）"], None
+    if len(hits) > 1:
+        nos = ",".join(str(n) for n, _ in hits)
+        return [f"「- 最后复核」字段出现 {len(hits)} 处（行 {nos}），须唯一"], None
+    line_no, s = hits[0]
+    m = REVIEW_LINE.match(s)
+    if not m:
+        return [f"line {line_no}「- 最后复核」格式非法："
+                "须为「- 最后复核：YYYY-MM-DD（季度|半年|触发式）」"], None
+    date_str, kind = m.group(1).strip(), m.group(2).strip()
+    if not REVIEW_DATE.match(date_str):
+        return [f"line {line_no}「最后复核」日期非法：{date_str!r}（须 YYYY-MM-DD）"], None
+    try:
+        d = date.fromisoformat(date_str)
+    except ValueError:
+        return [f"line {line_no}「最后复核」日期非法：{date_str!r}（不存在的日期）"], None
+    if kind not in REVIEW_KINDS:
+        return [f"line {line_no}「最后复核」类型非法：{kind!r}（仅 季度 / 半年 / 触发式）"], None
+    elapsed = (today - d).days
+    if elapsed > REVIEW_DUE_DAYS:
+        return [], (f"WARN [hygiene] 哲学层「最后复核」已过 {elapsed} 天（最后复核 {date_str}，"
+                    f"阈值 {REVIEW_DUE_DAYS} 天）——请执行 /design-spec-review 复核")
+    return [], None
+
+
 def stray_backups(root):
     """扫描根内的原位备份（目录级剪枝，只认 `.bak` 命名族）。"""
     bad = []
@@ -939,6 +980,11 @@ def run(root, authority, only, quiet):
             failures.append(f"✗ [hygiene] 季审清单路径不存在：{missing}")
         for rel in season_missing_consumers(tpl_paths):
             failures.append(f"✗ [hygiene] 季审清单未覆盖消费方：{rel}")
+        review_issues, review_warn = scan_review_due(lines, date.today())
+        for why in review_issues:
+            failures.append(f"✗ [hygiene] {authority.relative_to(root)} {why}")
+        if review_warn:
+            print(review_warn)
 
     if failures:
         for f in failures:
@@ -1182,6 +1228,17 @@ def selftest():
     case("卫生：x.md.bak-1 命中", bool(STRAY_BACKUP.search("x.md.bak-1")), True)
     case("卫生：x.md.bak 命中", bool(STRAY_BACKUP.search("x.md.bak")), True)
     case("卫生：x.md 不命中", bool(STRAY_BACKUP.search("x.md")), False)
+    _today = date(2026, 12, 17)
+    case("复核：字段合法且未超期 → 不报",
+         scan_review_due(["- 最后复核：2026-12-17（季度）"], _today) == ([], None), True)
+    case("复核：超 92 天 → WARN 不判红",
+         scan_review_due(["- 最后复核：2026-09-15（季度）"], _today)[0] == []
+         and bool(scan_review_due(["- 最后复核：2026-09-15（季度）"], _today)[1]), True)
+    case("复核：恰 92 天 → 不 WARN",
+         scan_review_due(["- 最后复核：2026-09-16（季度）"], _today) == ([], None), True)
+    case("复核：缺字段 → 报", bool(scan_review_due(["- 其他"], _today)[0]), True)
+    case("复核：日期非法 → 报", bool(scan_review_due(["- 最后复核：2026-02-30（季度）"], _today)[0]), True)
+    case("复核：类型非法 → 报", bool(scan_review_due(["- 最后复核：2026-12-17（月度）"], _today)[0]), True)
     _tpl = "见 `~/.config/opencode/skills/a/SKILL.md` 与 `~/.config/opencode/references/x.md`"
     case("清单：抽取模板路径",
          SEASON_PATH.findall(_tpl) == ["~/.config/opencode/skills/a/SKILL.md",
