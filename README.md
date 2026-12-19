@@ -15,9 +15,11 @@ scripts/check-design-spec.py          # 一致性校验器（八组断言，含 
 ## 挂载（目录级软链）
 
 ```bash
-git clone https://github.com/liaochzh/design-spec.git ~/Projects/design-spec
-ln -s ~/Projects/design-spec ~/.config/opencode/design-spec
+git clone https://github.com/liaochzh/design-spec.git ~/projects/design-spec
+ln -s ~/projects/design-spec ~/.config/opencode/design-spec
 ```
+
+Windows 可用目录联接替代软链：`mklink /J C:\Users\<用户>\.config\opencode\design-spec C:\Users\<用户>\projects\design-spec`（需在 cmd 中执行；路径按本机调整）。
 
 挂载后的规范路径：
 

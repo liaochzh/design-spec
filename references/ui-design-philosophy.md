@@ -847,7 +847,7 @@ Token：颜色 <4-6 命名> / 字体 <Display+Body(+Utility)> / 布局 <一句�
 
 ## 维护说明
 
-> **位置**：本文件与校验器现居独立仓库 `~/Projects/design-spec`，挂载为 `~/.config/opencode/design-spec`（目录级软链）。
+> **位置**：本文件与校验器现居独立仓库 `~/projects/design-spec`，挂载为 `~/.config/opencode/design-spec`（目录级软链）。
 > **变更影响面**：修改本文件须同步评估 `frontend-design`、`app-design`、`accessibility` 三个消费方（`accessibility` 以 §无障碍基线 为唯一标准口径）。
 > 修改本文件或任一消费方前，先跑 `~/.config/opencode/design-spec/scripts/check-design-spec.py`（八组断言：俗套表副本 / 版本锚 / 摘要集合 / 交付闸门副本 / 版本载体 / 指针存活 / 标准基线 / 卫生与清单）。其中 `standards` 同时判「SC 号须先在 §无障碍基线 登记」与「登记号须在平台清单有落点（落点缺失只 info）」；`hygiene` 判原位备份与季审清单（`opencode.jsonc` › `commands.design-spec-review.template`）的路径存在性与消费方覆盖。
 > **版本锚语义**：消费方 `- 版本：` 行里的配套锚 = 该文件内容**最后一次同步**的哲学层版本。哲学层仅做「兼容」且**未触及**该文件对应章节时允许滞后；**已触及**则须 bump 该文件版本并同步锚（「相关章节」由 `/design-spec-review` 季审人工判定）。

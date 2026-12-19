@@ -73,8 +73,8 @@ from datetime import date
 from pathlib import Path
 
 # 本脚本现居 <宿主>/design-spec/scripts/：取脚本**出现路径**（不解析软链）的 3 级父目录 = 宿主配置根
-# （此前脚本在 <宿主>/scripts/，实现为 parent.parent）。从仓库内直接运行（~/Projects/design-spec/scripts）
-# 时把 _HOST 判成 ~/Projects，故用「该目录下有没有 skills/」兜底回落 ~/.config/opencode。
+# （此前脚本在 <宿主>/scripts/，实现为 parent.parent）。从仓库内直接运行（~/projects/design-spec/scripts）
+# 时把 _HOST 判成 ~/projects，故用「该目录下有没有 skills/」兜底回落 ~/.config/opencode。
 # 换宿主或沙箱扫描用 DESIGN_SPEC_ROOT / --root 覆盖。
 _SCRIPT = Path(__file__).absolute()
 _HOST = _SCRIPT.parents[2] if len(_SCRIPT.parents) > 2 else _SCRIPT.parent
